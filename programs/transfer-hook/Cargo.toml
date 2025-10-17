@@ -1,0 +1,41 @@
+[package]
+name = "transfer-hook"
+version = "0.1.0"
+description = "Transfer hook program for interest-bearing vault"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "transfer_hook"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+idl-build = ["anchor-lang/idl-build"]
+
+[dependencies]
+anchor-lang = { version = "0.31.1", features = ["init-if-needed"] }
+anchor-spl = "0.31.1"
+spl-token-2022 = { version = "9.0.0", features = ["no-entrypoint"] }
+spl-transfer-hook-interface = "2.0.0"
+spl-tlv-account-resolution = "0.11.1"
+
+[dev-dependencies]
+litesvm = "0.6.1"
+litesvm-token = "0.6.1"
+solana-instruction = "2.2.1"
+solana-keypair = "2.2.1"
+solana-native-token = "2.2.1"
+solana-pubkey = "2.2.1"
+solana-signer = "2.2.1"
+solana-system-interface = "1.0.0"
+solana-transaction = "2.2.1"
+solana-message = "2.2.1"
+solana-sdk-ids = "2.2.1"
+solana-account = "2.2.1"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }
